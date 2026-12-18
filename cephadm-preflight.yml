@@ -290,7 +290,7 @@
 
         - name: Install prerequisites packages
           ansible.builtin.apt:
-            name: "{{ ['python3', 'chrony'] + ceph_defaults_ceph_pkgs }}"
+            name: "{{ ['python3', 'chrony', 'catatonit'] + ceph_defaults_ceph_pkgs }}"
             state: "{{ (ceph_defaults_upgrade_ceph_packages | bool) | ternary('latest', 'present') }}"
             update_cache: true
           register: result
