@@ -12,6 +12,9 @@ class TestPreflight(object):
     def test_chrony_package_is_installed(self, node, host):
         assert host.package("chrony").is_installed
 
+    def test_catatonit_package_is_installed(self, node, host):
+        assert host.package("catatonit").is_installed
+
     @pytest.mark.no_client
     def test_podman_package_is_installed(self, node, host):
         assert host.package("podman").is_installed
